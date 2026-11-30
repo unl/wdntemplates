@@ -6,3 +6,19 @@
 .unl-scroll-fx-fade-in {
   opacity: 1 !important;
 }
+
+
+[class^="unl-scroll-fx-move-"],
+[class*="unl-scroll-fx-move-"],
+[class^="unl-parallax-"],
+[class*="unl-parallax-"],
+.unl-bg-parallax {
+  transform: none !important;
+}
+
+
+[class^="unl-parallax-"],
+[class*="unl-parallax-"],
+.unl-bg-parallax {
+  animation: none !important;
+}
