@@ -7,17 +7,23 @@
 
 
 // Header
+
+// Preserve subtle separators between header regions without relying on
+// background colors, which may be suppressed by print styles or settings.
 .unl .dcf-header-global,
 .unl .dcf-logo-lockup {
   border-bottom: 1px solid #ccc !important;
 }
 
 
+// Remove the upper header border while retaining the lower separator.
 .unl .dcf-header-global {
   border-top: none !important;
 }
 
 
+// Adjust vertical spacing around the university identity for print.
+// Retain the theme modular scale rather than introducing fixed values.
 .unl .dcf-logo-lockup {
   padding-bottom: #{var.$ms01}em !important;
   padding-top: #{var.$ms02}em !important;
@@ -25,12 +31,18 @@
 
 
 // Hero
+
+// Remove horizontal title padding so the default hero title aligns
+// with the printable content area after the wrapper padding is reset.
 .unl .dcf-hero-default .dcf-page-title {
   padding-inline: 0;
 }
 
 
 // Figcaption toggle
+
+// Remove padding from the caption toggle component so its screen-specific
+// spacing does not introduce unnecessary whitespace in the printed figure.
 .unl .dcf-figcaption-toggle {
   padding: 0 !important;
 }
@@ -38,8 +50,10 @@
 
 // Slideshows
 
-// Remove slide cropping and active slide margins
-// to ensure consistent appearance in print.
+// Remove the theme-specific clipping applied to cropped slideshows so
+// slide content is not cut off in print. Reset inline margins introduced
+// by the active slide state so all original slides have consistent alignment.
+// The DCF print styles handle slide visibility, layout and duplicate slides.
 .unl .dcf-slideshow.unl-slideshow-crop .dcf-slide {
   clip-path: none !important;
   margin-inline: 0 !important;
