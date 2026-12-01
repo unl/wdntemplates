@@ -1,3 +1,4 @@
+import '@dcf/js/dcf-print.js';
 import depVersion from 'virtual:depVersion';
 
 import UNLTabUrl from '@js-src/plugins/multi/tab.js?finalUrl';
