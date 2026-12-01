@@ -34,3 +34,13 @@
 .unl .dcf-figcaption-toggle {
   padding: 0 !important;
 }
+
+
+// Slideshows
+
+// Remove slide cropping and active slide margins
+// to ensure consistent appearance in print.
+.unl .dcf-slideshow.unl-slideshow-crop .dcf-slide {
+  clip-path: none !important;
+  margin-inline: 0 !important;
+}
