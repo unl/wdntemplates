@@ -30,6 +30,53 @@
 }
 
 
+// Events
+
+// Retain grid layouts for event listings while reducing them to a
+// single column to improve readability and pagination. Remove the
+// left margin to align listings with the surrounding printed content.
+.unl-event-list .dcf-d-grid,
+.unl-event-teaser-list {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline-start: 0;
+}
+
+
+// Discourage page breaks within individual event entries to keep
+// the date, title, time and location together when possible while
+// allowing the event listing to span multiple printed pages.
+.unl-event-teaser {
+  break-inside: avoid-page;
+}
+
+
+// Preserve the visual distinction between portions of the event date
+// by rendering the first portion as white text on a black background.
+// Request color preservation to maintain this treatment in print.
+.unl-event-date span:first-of-type {
+  background-color: #000 !important;
+  color: #fff !important;
+  print-color-adjust: exact;
+}
+
+
+// Maintain a visible boundary around the second portion of the event
+// date using a neutral border color appropriate for monochromatic print.
+.unl-event-date span:last-of-type {
+  border-color: #999;
+}
+
+
+// Retain flexbox layouts for event times and locations to preserve
+// the alignment of icons and their associated text, overriding the
+// generic DCF print layout reset.
+.unl-event-time,
+.unl-event-location {
+  display: flex !important;
+}
+
+
 // Hero
 
 // Remove horizontal title padding so the default hero title aligns
