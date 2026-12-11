@@ -59,6 +59,25 @@
 }
 
 
+// Return the absolutely positioned event list heading wrapper to
+// the normal document flow and remove padding intended for the
+// vertical screen layout. Discourage page breaks after the wrapper
+// to keep the heading with the beginning of the associated listing.
+.unl-event-list > .dcf-absolute:has(> h2) {
+  break-after: avoid-page;
+  padding-block-start: 0;
+  position: static;
+}
+
+
+// Restore horizontal writing mode to the event list heading and
+// provide spacing between the heading and the associated listing.
+.unl-event-list > div > h2 {
+  margin-block-end: 1rem;
+  writing-mode: horizontal-tb;
+}
+
+
 // Preserve the visual distinction between portions of the event date
 // by rendering the first portion as white text on a black background.
 // Request color preservation to maintain this treatment in print.
