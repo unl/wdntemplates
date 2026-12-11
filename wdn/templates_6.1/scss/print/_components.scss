@@ -1,0 +1,134 @@
+/////////////////////////////
+// THEME / PRINT / COMPONENTS
+/////////////////////////////
+
+
+@use "../variables/" as var;
+
+
+// Header
+
+// Preserve subtle separators between header regions without relying on
+// background colors, which may be suppressed by print styles or settings.
+.unl .dcf-header-global,
+.unl .dcf-logo-lockup {
+  border-bottom: 1px solid #ccc !important;
+}
+
+
+// Remove the upper header border while retaining the lower separator.
+.unl .dcf-header-global {
+  border-top: none !important;
+}
+
+
+// Adjust vertical spacing around the university identity for print.
+// Retain the theme modular scale rather than introducing fixed values.
+.unl .dcf-logo-lockup {
+  padding-bottom: #{var.$ms01}em !important;
+  padding-top: #{var.$ms02}em !important;
+}
+
+
+// Events
+
+// Retain grid layouts for event listings while reducing them to a
+// single column to improve readability and pagination. Remove the
+// left margin to align listings with the surrounding printed content.
+.unl-event-list .dcf-d-grid,
+.unl-event-teaser-list {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline-start: 0;
+}
+
+
+// Retain the flexbox layout of button group containers following
+// event listings to preserve button alignment and spacing in print,
+// overriding the generic DCF print layout reset
+.unl-event-list ol ~ div:has(.dcf-btn-group) {
+  display: flex !important;
+}
+
+
+// Discourage page breaks within individual event entries to keep
+// the date, title, time and location together when possible while
+// allowing the event listing to span multiple printed pages.
+.unl-event-teaser {
+  break-inside: avoid-page;
+}
+
+
+// Return the absolutely positioned event list heading wrapper to
+// the normal document flow and remove padding intended for the
+// vertical screen layout. Discourage page breaks after the wrapper
+// to keep the heading with the beginning of the associated listing.
+.unl-event-list > .dcf-absolute:has(> h2) {
+  break-after: avoid-page;
+  padding-block-start: 0;
+  position: static;
+}
+
+
+// Restore horizontal writing mode to the event list heading and
+// provide spacing between the heading and the associated listing.
+.unl-event-list > div > h2 {
+  margin-block-end: 1rem;
+  writing-mode: horizontal-tb;
+}
+
+
+// Preserve the visual distinction between portions of the event date
+// by rendering the first portion as white text on a black background.
+// Request color preservation to maintain this treatment in print.
+.unl-event-date span:first-of-type {
+  background-color: #000 !important;
+  color: #fff !important;
+  print-color-adjust: exact;
+}
+
+
+// Maintain a visible boundary around the second portion of the event
+// date using a neutral border color appropriate for monochromatic print.
+.unl-event-date span:last-of-type {
+  border-color: #999;
+}
+
+
+// Retain flexbox layouts for event times and locations to preserve
+// the alignment of icons and their associated text, overriding the
+// generic DCF print layout reset.
+.unl-event-time,
+.unl-event-location {
+  display: flex !important;
+}
+
+
+// Hero
+
+// Remove horizontal title padding so the default hero title aligns
+// with the printable content area after the wrapper padding is reset.
+.unl .dcf-hero-default .dcf-page-title {
+  padding-inline: 0;
+}
+
+
+// Figcaption toggle
+
+// Remove padding from the caption toggle component so its screen-specific
+// spacing does not introduce unnecessary whitespace in the printed figure.
+.unl .dcf-figcaption-toggle {
+  padding: 0 !important;
+}
+
+
+// Slideshows
+
+// Remove the theme-specific clipping applied to cropped slideshows so
+// slide content is not cut off in print. Reset inline margins introduced
+// by the active slide state so all original slides have consistent alignment.
+// The DCF print styles handle slide visibility, layout and duplicate slides.
+.unl .dcf-slideshow.unl-slideshow-crop .dcf-slide {
+  clip-path: none !important;
+  margin-inline: 0 !important;
+}

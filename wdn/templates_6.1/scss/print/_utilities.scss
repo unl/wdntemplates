@@ -1,0 +1,32 @@
+////////////////////////////
+// THEME / PRINT / UTILITIES
+////////////////////////////
+
+
+// Reveal content that may not have completed its scroll-triggered fade-in.
+// Printed content must remain visible regardless of the current scroll position.
+.unl-scroll-fx-fade-in {
+  opacity: 1 !important;
+}
+
+
+// Remove transforms used by scroll-triggered movement and parallax effects.
+// This prevents screen-dependent offsets from displacing printed content
+// or moving it outside the printable area. Match utility classes regardless
+// of their position in the class attribute.
+[class^="unl-scroll-fx-move-"],
+[class*="unl-scroll-fx-move-"],
+[class^="unl-parallax-"],
+[class*="unl-parallax-"],
+.unl-bg-parallax {
+  transform: none !important;
+}
+
+
+// Disable parallax animations so printed content does not depend on an
+// intermediate animation frame or a scroll-driven animation timeline.
+[class^="unl-parallax-"],
+[class*="unl-parallax-"],
+.unl-bg-parallax {
+  animation: none !important;
+}
