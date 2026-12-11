@@ -43,6 +43,14 @@
 }
 
 
+// Retain the flexbox layout of button group containers following
+// event listings to preserve button alignment and spacing in print,
+// overriding the generic DCF print layout reset
+.unl-event-list ol ~ div:has(.dcf-btn-group) {
+  display: flex !important;
+}
+
+
 // Discourage page breaks within individual event entries to keep
 // the date, title, time and location together when possible while
 // allowing the event listing to span multiple printed pages.
